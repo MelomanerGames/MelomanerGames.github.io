@@ -98,6 +98,32 @@ small { display: block; margin-top: 18px }
 footer { border-top: 1px solid var(--line); padding: 42px 0 }
 .qr { text-align: center; font-size: 14px }
 .qr img { width: 148px; border-radius: 12px; margin-bottom: 8px }
+#jams { margin-bottom: 64px }
+.jam-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+.jam-grid a {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #101326;
+    border: 1px solid var(--line);
+}
+.jam-grid a:hover, .jam-grid a:focus-visible { border-color: var(--cyan) }
+.jam-grid img { aspect-ratio: 315 / 250; object-fit: cover }
+.jam-grid strong { padding: 14px 14px 8px; line-height: 1.25 }
+.jam-grid span { margin-top: auto; padding: 0 14px 14px; color: var(--cyan); font-size: 14px }
+@media (max-width: 980px) {
+    .jam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 600px) {
+    .jam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+    .jam-grid strong { padding-inline: 10px; font-size: 15px }
+    .jam-grid span { padding-left: 10px }
+}
 @media(max-width: 760px) {
     .grid, .hero { grid-template-columns: 1fr }
     .hero { text-align: center; padding: 8px 0 54px }
