@@ -7,6 +7,8 @@ const rootDir = path.resolve(scriptDir, '..');
 const htmlFiles = [
     path.join(rootDir, 'index.html'),
     path.join(rootDir, 'index-en.html'),
+    path.join(rootDir, 'team.html'),
+    path.join(rootDir, 'team-en.html'),
     ...readdirSync(path.join(rootDir, 'projects'))
         .filter((name) => name.endsWith('.html'))
         .map((name) => path.join(rootDir, 'projects', name)),
@@ -48,7 +50,7 @@ for (const filePath of htmlFiles) {
         if (!existsSync(target)) errors.push(`${relativeFile}: missing internal reference ${reference}`);
     }
 
-    if (!relativeFile.startsWith('projects/')) {
+    if (relativeFile === 'index.html' || relativeFile === 'index-en.html') {
         const linkedProjects = new Set([...html.matchAll(/href=["'](projects\/[^"'#?]+\.html)["']/gi)]
             .map((match) => match[1]));
         const isEnglish = relativeFile === 'index-en.html';

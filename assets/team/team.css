@@ -1,0 +1,114 @@
+* { box-sizing: border-box }
+:root {
+    color-scheme: dark;
+    --cyan: #56efff;
+    --pink: #ff63cb;
+    --line: #2b2944;
+    background: #04060f;
+    font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+    color: #faf9ff;
+    scroll-padding: 30px;
+}
+body {
+    margin: auto;
+    width: min(1140px, 91%);
+    background: radial-gradient(ellipse at 82% 17%, #20104366, transparent 27%),
+                radial-gradient(ellipse at 0 42%, #002b4866, transparent 30%);
+}
+header, nav, .brand, .links, footer, .stat {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+header, footer { justify-content: space-between; padding: 18px 0 }
+header { border-bottom: 1px solid var(--line) }
+nav { margin-left: auto; gap: 32px }
+.brand { font-weight: 800; gap: 8px; font-size: 20px }
+.brand img { border-radius: 50%; width: 44px }
+a { color: inherit; text-decoration: none; font-weight: 650 }
+a:hover { color: var(--cyan) }
+a:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px }
+.lang { padding: 6px 12px; border: 1px solid #494763; border-radius: 10px }
+.hero {
+    display: grid;
+    grid-template-columns: 57% 43%;
+    align-items: center;
+    padding: 24px 0 42px;
+}
+img { width: 100%; height: auto; display: block }
+.mascot { mix-blend-mode: screen; mask-image: radial-gradient(ellipse, black 62%, transparent 73%) }
+.label {
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .14em;
+}
+.hero .label::before { content: "✦"; color: var(--pink); margin-right: 12px }
+h1, h2, h3 { line-height: 1.1; margin: 0; letter-spacing: -.045em; font-weight: 800 }
+h1 {
+    font-size: clamp(48px, 8.5vw, 106px);
+    margin: 12px 0 16px;
+    background: linear-gradient(108deg, #fff 10%, #7beeff 43%, #bd99ff 70%, #ff56ce);
+    background-clip: text;
+    color: transparent;
+}
+h2 { font-size: clamp(32px, 4vw, 52px); margin: 12px 0 26px }
+h3 { font-size: clamp(26px, 3vw, 37px) }
+.label + h3 { margin-top: 10px }
+p, small { color: #c3c4d8 }
+.hero p, #people > p { font-size: clamp(17px, 1.5vw, 21px); max-width: 58ch; margin: 0 0 30px }
+.hero p { max-width: 49ch }
+.links, .stat { flex-wrap: wrap; gap: 12px 24px }
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--cyan);
+    color: #041224;
+    border-radius: 12px;
+    font-weight: 750;
+}
+.button:hover { color: #120522; background: #ff91e1 }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px }
+article {
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: linear-gradient(140deg,#10182c,#0b0e1e);
+}
+article:nth-child(2) { background: linear-gradient(140deg,#231333,#100c20); --cyan: var(--pink) }
+.cover { aspect-ratio: 1.85; object-fit: cover }
+.info { padding: clamp(20px, 2.4vw, 34px); flex: 1; display: flex; flex-direction: column; align-items: start }
+.info p { margin-bottom: 24px; font-size: 17px }
+.stat {
+    margin-top: auto;
+    border-top: 1px solid #ffffff21;
+    width: 100%;
+    padding: 16px 0;
+    gap: 0 14px;
+    font-size: 15px;
+    color: #d3d3e6;
+}
+b { font-size: 29px; color: var(--cyan); letter-spacing: -.035em }
+article:nth-child(2) .cover { object-position: center 18% }
+#people { margin: 90px 0 64px }
+small { display: block; margin-top: 18px }
+footer { border-top: 1px solid var(--line); padding: 42px 0 }
+.qr { text-align: center; font-size: 14px }
+.qr img { width: 148px; border-radius: 12px; margin-bottom: 8px }
+@media(max-width: 760px) {
+    .grid, .hero { grid-template-columns: 1fr }
+    .hero { text-align: center; padding: 8px 0 54px }
+    .mascot { grid-row: 1; width: min(66vw, 268px); margin: auto }
+    .hero p { margin-inline: auto }
+    .hero .links { justify-content: center; font-size: 15px; gap: 16px }
+    h1 { font-size: 14vw }
+    nav { display: none }
+    header { padding: 10px 0 }
+    .button { padding: 12px 16px }
+    #people { margin: 56px 0 36px }
+    footer { flex-wrap: wrap }
+    .label { font-size: 11px; letter-spacing: .09em }
+}

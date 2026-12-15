@@ -206,6 +206,8 @@ for (const fileName of projectFiles) {
 const sitemapUrls = [
     { location: `${siteRoot}/`, priority: '1.0' },
     { location: `${siteRoot}/index-en.html`, priority: '0.9' },
+    { location: `${siteRoot}/team.html`, priority: '0.9' },
+    { location: `${siteRoot}/team-en.html`, priority: '0.9' },
     ...projectFiles.map((fileName) => ({
         location: `${siteRoot}/projects/${encodeURI(fileName)}`,
         priority: '0.7',

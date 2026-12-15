@@ -173,6 +173,46 @@ header a::before,
     letter-spacing: 0.13em;
 }
 
+.hero.hero--cover {
+    width: min(calc(100% - 2rem), 780px);
+    height: auto !important;
+}
+
+.hero--cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero--cover::before,
+.hero--cover::after {
+    content: none;
+}
+
+.cover-case {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.cover-case header {
+    box-sizing: border-box;
+}
+
+.cover-case .lang-switch {
+    position: fixed;
+}
+
+.cover-case .lang-switch a {
+    display: inline-grid;
+    min-width: 42px;
+    place-items: center;
+    border: 1px solid;
+    border-radius: 999px;
+    color: var(--case-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
 main.content {
     position: relative;
     z-index: 1;
