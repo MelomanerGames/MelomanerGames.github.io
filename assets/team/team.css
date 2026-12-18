@@ -1,5 +1,7 @@
 * { box-sizing: border-box }
 :root {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     color-scheme: dark;
     --cyan: #56efff;
     --pink: #ff63cb;
@@ -36,6 +38,7 @@ a:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px }
     padding: 24px 0 42px;
 }
 img { width: 100%; height: auto; display: block }
+.hero > * { min-width: 0 }
 .mascot { mix-blend-mode: screen; mask-image: radial-gradient(ellipse, black 62%, transparent 73%) }
 .label {
     color: var(--cyan);
@@ -47,9 +50,10 @@ img { width: 100%; height: auto; display: block }
 .hero .label::before { content: "✦"; color: var(--pink); margin-right: 12px }
 h1, h2, h3 { line-height: 1.1; margin: 0; letter-spacing: -.045em; font-weight: 800 }
 h1 {
-    font-size: clamp(48px, 8.5vw, 106px);
+    font-size: min(7.6vw, 95px);
     margin: 12px 0 16px;
     background: linear-gradient(108deg, #fff 10%, #7beeff 43%, #bd99ff 70%, #ff56ce);
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
@@ -125,16 +129,20 @@ footer { border-top: 1px solid var(--line); padding: 42px 0 }
     .jam-grid span { padding-left: 10px }
 }
 @media(max-width: 760px) {
-    .grid, .hero { grid-template-columns: 1fr }
-    .hero { text-align: center; padding: 8px 0 54px }
-    .mascot { grid-row: 1; width: min(66vw, 268px); margin: auto }
-    .hero p { margin-inline: auto }
+    .grid, .hero { grid-template-columns: minmax(0, 1fr) }
+    .hero { text-align: center; padding: 8px 0 44px; row-gap: 8px }
+    .mascot { grid-area: 1 / 1; width: min(60vw, 248px); justify-self: center }
+    .hero p { margin: 0 auto 22px; text-wrap: pretty }
     .hero .links { justify-content: center; font-size: 15px; gap: 16px }
-    h1 { font-size: 14vw }
+    h1 { font-size: min(12.7vw, 80px); margin: 10px 0 14px }
     nav { display: none }
     header { padding: 10px 0 }
     .button { padding: 12px 16px }
     #people { margin: 56px 0 36px }
     footer { flex-wrap: wrap }
     .label { font-size: 11px; letter-spacing: .09em }
+}
+@media (max-width: 374px) {
+    .hero .links { flex-direction: column; gap: 10px }
+    .hero .button { width: 100%; max-width: 288px }
 }
